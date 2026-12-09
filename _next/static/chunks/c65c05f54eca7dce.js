@@ -18927,8 +18927,8 @@ void main() {
                                                                 className: "relative w-full h-full p-2.5 glass-card rounded-3xl overflow-hidden border border-[#CFFF04]/30 shadow-[0_0_50px_rgba(207,255,4,0.25)] group",
                                                                 children: [(0,
                                                                     t.jsx)("img", {
-                                                                        src: "images/developer-workspace-v2.webp",
-                                                                        alt: "Abdelilah El Abed Workspace",
+                                                                        src: "images/work-sapce-new.png",
+                                                                        alt: "Portrait d'Abdelilah El Abed dans un café",
                                                                         className: "w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-700"
                                                                     }), (0,
                                                                         t.jsxs)("div", {
