@@ -17914,11 +17914,12 @@ void main() {
                     __html: `
                 <style>
                     #radar-viewport {
-                        background: #ffffff !important;
-                        background-color: #ffffff !important;
+                        background: #0b1118 !important;
+                        background-color: #0b1118 !important;
                         position: relative !important;
                         width: 100% !important;
-                        min-height: 560px !important;
+                        aspect-ratio: 16 / 9 !important;
+                        min-height: 0 !important;
                         border-radius: 2.5rem !important;
                         overflow: visible !important;
                         box-shadow: 0 25px 80px rgba(0, 0, 0, 0.85) !important;
@@ -17930,12 +17931,12 @@ void main() {
                         position: relative !important;
                         width: 100% !important;
                         height: 100% !important;
-                        min-height: 560px !important;
+                        min-height: 0 !important;
                         border-radius: 2.5rem !important;
                         overflow: hidden !important;
-                        background: #ffffff !important;
+                        background: #0b1118 !important;
                         display: flex !important;
-                        align-items: flex-end !important;
+                        align-items: center !important;
                         justify-content: center !important;
                     }
                     .hud-spot-anchor {
@@ -17958,8 +17959,8 @@ void main() {
                     /* Expanding Sonar / Signal Wave */
                     .hud-hotspot-btn .hotspot-sonar {
                         position: absolute !important;
-                        width: 32px !important;
-                        height: 32px !important;
+                        width: 24px !important;
+                        height: 24px !important;
                         border-radius: 50% !important;
                         pointer-events: none !important;
                         animation: beaconSonar 2.4s infinite cubic-bezier(0.2, 0.8, 0.2, 1) !important;
@@ -17968,8 +17969,8 @@ void main() {
                     /* Outer Glowing Aura */
                     .hud-hotspot-btn .hotspot-aura {
                         position: absolute !important;
-                        width: 44px !important;
-                        height: 44px !important;
+                        width: 30px !important;
+                        height: 30px !important;
                         border-radius: 50% !important;
                         background: rgba(163, 230, 53, 0.25) !important;
                         transition: transform 0.3s ease, background 0.3s ease !important;
@@ -17980,8 +17981,8 @@ void main() {
                     /* Core Blinker Light (Signal Car / High-Tech Beacon) */
                     .hud-hotspot-btn .hotspot-core {
                         position: relative !important;
-                        width: 14px !important;
-                        height: 14px !important;
+                        width: 10px !important;
+                        height: 10px !important;
                         border-radius: 50% !important;
                         border: 2px solid rgba(15, 23, 42, 0.9) !important;
                         pointer-events: none !important;
@@ -18180,13 +18181,13 @@ void main() {
                         <div id="radar-viewport">
                             
                             <div class="radar-img-wrapper">
-                                <img alt="Abdelilah El Abed - Full-Stack & AI Engineer" decoding="async"
-                                    style="width: 100%; height: 100%; object-fit: contain; object-position: bottom; position: relative; z-index: 10; pointer-events: none;"
-                                    src="images/abdelilah_11-removebg-preview.webp" />
+                                <img alt="Calm in Chaos — Abdelilah El Abed, Full-Stack & AI Engineer" width="1672" height="941" loading="lazy" decoding="async"
+                                    style="width: 96%; height: 96%; object-fit: contain; object-position: center; position: relative; z-index: 10; pointer-events: none;"
+                                    src="images/calm in the wear.png" />
                             </div>
 
                             <!-- Hotspot 1: Right Temple (WHO AM I) -->
-                            <div class="hud-spot-anchor" style="top: 23%; left: 45%;" data-spot="1">
+                            <div class="hud-spot-anchor" style="top: 24%; left: 70%;" data-spot="1">
                                 <button type="button" aria-label="Inspect Background" class="hud-hotspot-btn">
                                     <div class="hotspot-sonar" style="animation-delay: 0s;"></div>
                                     <div class="hotspot-aura" style="animation-delay: 0s;"></div>
@@ -18241,7 +18242,7 @@ void main() {
                             </div>
 
                             <!-- Hotspot 2: Left Temple (WHAT I DO) -->
-                            <div class="hud-spot-anchor" style="top: 23%; left: 55%;" data-spot="2">
+                            <div class="hud-spot-anchor" style="top: 53%; left: 68%;" data-spot="2">
                                 <button type="button" aria-label="Inspect Performance" class="hud-hotspot-btn">
                                     <div class="hotspot-sonar" style="animation-delay: 0.5s;"></div>
                                     <div class="hotspot-aura" style="animation-delay: 0.5s;"></div>
@@ -18296,7 +18297,7 @@ void main() {
                             </div>
 
                             <!-- Hotspot 3: Right Shoulder (CORE CAPABILITIES) -->
-                            <div class="hud-spot-anchor" style="top: 56%; left: 34%;" data-spot="3">
+                            <div class="hud-spot-anchor" style="top: 65%; left: 76%;" data-spot="3">
                                 <button type="button" aria-label="Inspect Architecture" class="hud-hotspot-btn">
                                     <div class="hotspot-sonar" style="animation-delay: 1.0s;"></div>
                                     <div class="hotspot-aura" style="animation-delay: 1.0s;"></div>
@@ -18351,7 +18352,7 @@ void main() {
                             </div>
 
                             <!-- Hotspot 4: Left Shoulder (AI & CLOUD OPS) -->
-                            <div class="hud-spot-anchor" style="top: 56%; left: 66%;" data-spot="4">
+                            <div class="hud-spot-anchor" style="top: 39%; left: 90%;" data-spot="4">
                                 <button type="button" aria-label="Inspect AI & Automation" class="hud-hotspot-btn">
                                     <div class="hotspot-sonar" style="animation-delay: 1.5s;"></div>
                                     <div class="hotspot-aura" style="animation-delay: 1.5s;"></div>
