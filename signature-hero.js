@@ -1,86 +1,88 @@
 (function () {
-  function init() {
-    var stage = document.getElementById('signature-hero-stage');
-    var trigger = stage && stage.querySelector('.signature-hero-portrait-trigger');
-    var svg = document.getElementById('signature-hero-svg');
+  'use strict';
 
-    if (!stage || !trigger || !svg || stage.dataset.signatureReady) return;
-    stage.dataset.signatureReady = 'true';
+  var hero;
+  var frame;
+  var active = false;
+  var lastScroll = performance.now();
+  var idleStart = null;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    var paths = Array.from(svg.querySelectorAll('.hero-signature-path'));
-    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var coarsePointer = window.matchMedia('(hover: none), (pointer: coarse)');
-    var animationFrame;
-    var playing = false;
-
-    function setStrokeOffset(offset) {
-      paths.forEach(function (path) {
-        path.style.strokeDashoffset = path.getTotalLength() * offset;
-      });
-    }
-
-    function reset() {
-      paths.forEach(function (path) {
-        var length = path.getTotalLength();
-        path.style.strokeDasharray = length;
-        path.style.strokeDashoffset = length;
-      });
-    }
-
-    function reveal(animate) {
-      stage.classList.add('signature-hero--active');
-
-      if (!animate || reducedMotion.matches) {
-        window.cancelAnimationFrame(animationFrame);
-        setStrokeOffset(0);
-        playing = false;
-        return;
-      }
-
-      if (playing) return;
-      window.cancelAnimationFrame(animationFrame);
-      playing = true;
-      reset();
-
-      var duration = 1300;
-      var startedAt = window.performance.now();
-      function draw(now) {
-        var progress = Math.min(1, (now - startedAt) / duration);
-        var eased = 1 - Math.pow(1 - progress, 3);
-        setStrokeOffset(1 - eased);
-
-        if (progress < 1) {
-          animationFrame = window.requestAnimationFrame(draw);
-          return;
-        }
-
-        setStrokeOffset(0);
-        playing = false;
-      }
-      animationFrame = window.requestAnimationFrame(draw);
-    }
-
-    function conceal() {
-      if (coarsePointer.matches || reducedMotion.matches) return;
-      window.cancelAnimationFrame(animationFrame);
-      playing = false;
-      stage.classList.remove('signature-hero--active');
-    }
-
-    reset();
-
-    if (coarsePointer.matches || reducedMotion.matches) {
-      reveal(false);
-      return;
-    }
-
-    trigger.addEventListener('pointerenter', function () { reveal(true); });
-    trigger.addEventListener('pointerleave', conceal);
-    trigger.addEventListener('focusin', function () { reveal(true); });
-    trigger.addEventListener('focusout', conceal);
-    trigger.addEventListener('click', function () { reveal(true); });
+  function findHero() {
+    return Array.from(document.querySelectorAll('section')).find(function (section) {
+      return section.classList.contains('h-[300vh]');
+    });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-})();
+  function mount() {
+    var section = findHero();
+    var canvas = section && section.querySelector('canvas');
+    var portraitLayer = canvas && canvas.parentElement && canvas.parentElement.parentElement;
+    var marquee = section && section.querySelector('.opacity-0');
+    if (!portraitLayer || !marquee) return;
+
+    var signature = portraitLayer.querySelector('.scroll-hero-signature');
+    if (!signature) {
+      signature = document.createElement('img');
+      signature.className = 'scroll-hero-signature';
+      signature.src = 'images/hero-signature-a-elabed.png';
+      signature.alt = '';
+      signature.setAttribute('aria-hidden', 'true');
+      signature.draggable = false;
+      portraitLayer.appendChild(signature);
+    }
+    hero = { section: section, signature: signature, marquee: marquee };
+    update();
+  }
+
+  function update() {
+    if (!hero || !hero.section.isConnected || !hero.signature.isConnected) return;
+    // The marquee already follows the site's spring-based scroll animation.
+    // Reading its rendered opacity keeps both layers in sync in either direction.
+    var opacity = Number.parseFloat(getComputedStyle(hero.marquee).opacity) || 0;
+    var scrollOpacity = Math.max(0, Math.min(1, (opacity - 0.35) / 0.65));
+    var rect = hero.section.getBoundingClientRect();
+    var distance = Math.max(1, rect.height - window.innerHeight);
+    var progress = -rect.top / distance;
+    var idle = !reduceMotion.matches && progress >= 0.4 && progress < 0.85 && performance.now() - lastScroll >= 250;
+    if (idle && idleStart === null) idleStart = performance.now();
+    if (!idle) idleStart = null;
+    hero.signature.classList.toggle('scroll-hero-signature--idle', idle);
+    var visible = !idle || (performance.now() - idleStart) % 3000 >= 2000;
+    hero.signature.style.opacity = String(visible ? scrollOpacity : 0);
+  }
+
+  function tick() {
+    if (!active) return;
+    update();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    mount();
+    var observer = new MutationObserver(mount);
+    observer.observe(document.body, { childList: true, subtree: true });
+    function syncVisibility() {
+      var section = findHero();
+      var rect = section && section.getBoundingClientRect();
+      var visible = !!rect && rect.bottom > 0 && rect.top < window.innerHeight;
+      if (visible && !active) {
+        active = true;
+        frame = requestAnimationFrame(tick);
+      } else if (!visible && active) {
+        active = false;
+        cancelAnimationFrame(frame);
+      }
+    }
+    window.addEventListener('scroll', function () {
+      lastScroll = performance.now();
+      idleStart = null;
+      syncVisibility();
+    }, { passive: true });
+    window.addEventListener('resize', syncVisibility, { passive: true });
+    syncVisibility();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
+}());

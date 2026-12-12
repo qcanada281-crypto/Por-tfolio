@@ -1,26 +1,19 @@
-/* Signature Hero */
-#mission:has(> .signature-hero-stage){flex-direction:column}
-.signature-hero-stage{--signature-accent:#CFFF04;--signature-ease:cubic-bezier(.22,1,.36,1);--portrait-size:min(clamp(330px,47vw,560px),calc(100% - 64px));--portrait-bottom:-4%;position:relative;width:min(1180px,calc(100vw - 32px));height:clamp(460px,68vh,720px);margin:0 auto 3.5rem;overflow:hidden;border:1px solid rgba(255,255,255,.10);border-radius:24px;background:radial-gradient(circle at 50% 58%,rgba(200,245,80,.10),transparent 20%),linear-gradient(135deg,#121722 0%,#07090e 55%,#0a0d14 100%);isolation:isolate;box-shadow:0 28px 80px rgba(0,0,0,.38)}
-.signature-hero-stage:before{content:"";position:absolute;inset:0;opacity:.10;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(circle at center,#000 0%,transparent 72%);pointer-events:none}
-.signature-hero-top{position:absolute;z-index:30;top:22px;left:24px;right:24px;display:flex;align-items:center;justify-content:space-between;font-family:monospace;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78)}
-.signature-hero-live-dot{display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--signature-accent);box-shadow:0 0 14px var(--signature-accent)}
-.signature-hero-text{position:absolute;z-index:5;top:50%;width:52%;transform:translateY(-50%);pointer-events:none;line-height:.82;text-transform:uppercase;white-space:nowrap}
-.signature-hero-text span{display:block}
-.signature-hero-text.left{left:-7%;text-align:left;font-family:Georgia,'Times New Roman',serif;font-size:clamp(58px,7vw,104px);font-weight:400;letter-spacing:-.06em;color:rgba(255,255,255,.82)}
-.signature-hero-text.right{right:-10%;text-align:right;font-family:var(--font-oswald,sans-serif);font-size:clamp(54px,6.6vw,96px);font-weight:900;letter-spacing:-.04em;color:#fff}
-.signature-hero-text.right b{color:#CFFF04;font-weight:900}
-.signature-hero-portrait-trigger{position:absolute;z-index:14;left:50%;bottom:var(--portrait-bottom);width:var(--portrait-size);aspect-ratio:1;padding:0;border:0;background:transparent;transform:translateX(-50%);cursor:pointer;outline:none}
-.signature-hero-portrait{display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom;clip-path:inset(0 8% 0 round 48% 48% 12% 12%);-webkit-mask-image:radial-gradient(ellipse 38% 58% at 50% 49%,#000 56%,transparent 100%);mask-image:radial-gradient(ellipse 38% 58% at 50% 49%,#000 56%,transparent 100%);filter:drop-shadow(0 32px 35px rgba(0,0,0,.48));user-select:none;transition:filter 420ms var(--signature-ease),transform 420ms var(--signature-ease)}
-.signature-hero-stage.signature-hero--active .signature-hero-portrait{transform:translateY(-5px);filter:drop-shadow(0 36px 40px rgba(0,0,0,.56)) contrast(1.03)}
-.signature-hero-portrait-trigger:focus-visible::after{content:"";position:absolute;inset:12% 8% 4%;border:1px solid var(--signature-accent);border-radius:50%;box-shadow:0 0 0 5px rgba(207,255,4,.16);pointer-events:none}
-.signature-hero-vignette{position:absolute;z-index:12;inset:0;box-shadow:inset 0 0 120px rgba(0,0,0,.58);pointer-events:none}
-.signature-hero-svg{position:absolute;z-index:20;left:50%;top:auto;bottom:calc(var(--portrait-bottom) + var(--portrait-size) * .045);width:calc(var(--portrait-size) * .80);height:calc(var(--portrait-size) * .30);transform:translate(-50%,-50%) rotate(-2deg) scale(.96);transform-origin:center;overflow:visible;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 320ms ease,transform 520ms var(--signature-ease),visibility 0s linear 520ms;will-change:opacity,transform}
-.signature-hero-stage.signature-hero--active .signature-hero-svg{opacity:1;visibility:visible;transform:translate(-50%,-50%) rotate(-2deg) scale(1);transition:opacity 180ms ease,transform 520ms var(--signature-ease),visibility 0s}
-.signature-hero-svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.signature-hero-glow{stroke:var(--signature-accent);stroke-width:16;opacity:.22;filter:url(#signatureHeroGlow)}
-.signature-hero-core{stroke:var(--signature-accent);stroke-width:7;filter:url(#signatureHeroCore)}
-.signature-hero-seal{position:absolute;z-index:25;left:50%;bottom:18px;transform:translateX(-50%);width:58px;height:58px;border:1px solid rgba(207,255,4,.58);border-radius:50%;display:grid;place-items:center;background:rgba(7,9,14,.72);backdrop-filter:blur(10px);font-family:Georgia,serif;font-size:20px;color:var(--signature-accent);box-shadow:0 0 24px rgba(207,255,4,.12)}
-.signature-hero-action{position:absolute;z-index:30;right:24px;bottom:20px;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:var(--signature-accent);color:#07090e;font-family:monospace;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 12px 30px rgba(207,255,4,.16)}
-@media (hover:none),(pointer:coarse){.signature-hero-stage .signature-hero-svg{opacity:1;visibility:visible;transform:translate(-50%,-50%) rotate(-2deg) scale(1);transition:none}.signature-hero-stage.signature-hero--active .signature-hero-portrait,.signature-hero-stage .signature-hero-portrait{transform:none}.signature-hero-stage .hero-signature-path{stroke-dashoffset:0!important}.signature-hero-portrait-trigger{cursor:default}}
-@media (prefers-reduced-motion:reduce){.signature-hero-portrait,.signature-hero-svg{transition:none!important}.signature-hero-stage .hero-signature-path{stroke-dashoffset:0!important}}
-@media(max-width:767px){.signature-hero-stage{--portrait-size:min(78vw,360px);--portrait-bottom:-3%;width:calc(100vw - 24px);height:520px;border-radius:18px}.signature-hero-top{top:14px;left:14px;right:14px;font-size:8px}.signature-hero-top-label{display:none}.signature-hero-text{width:80%}.signature-hero-text.left{left:-24%;top:39%;font-size:clamp(44px,15vw,82px)}.signature-hero-text.right{right:-28%;top:57%;font-size:clamp(42px,14vw,76px)}.signature-hero-seal{width:48px;height:48px;bottom:12px;font-size:17px}.signature-hero-action{right:12px;bottom:12px;padding:9px 11px;font-size:8px}}
+/* The overlay shares the existing portrait layer's scale and exit motion. */
+.scroll-hero-signature {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: 50%;
+  width: min(190%, 2000px);
+  height: 160%;
+  max-width: none;
+  object-fit: contain;
+  transform: translate(-50%, -50%) rotate(-2deg);
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.scroll-hero-signature--idle {
+  transition: opacity 200ms ease-in-out;
+}
