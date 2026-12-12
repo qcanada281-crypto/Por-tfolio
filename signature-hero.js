@@ -4,9 +4,8 @@
   var hero;
   var frame;
   var active = false;
-  var lastScroll = performance.now();
-  var idleStart = null;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var drawn = false;
 
   function findHero() {
     return Array.from(document.querySelectorAll('section')).find(function (section) {
@@ -23,6 +22,7 @@
 
     var signature = portraitLayer.querySelector('.scroll-hero-signature');
     if (!signature) {
+      drawn = false;
       signature = document.createElement('img');
       signature.className = 'scroll-hero-signature';
       signature.src = 'images/hero-signature-a-elabed.png';
@@ -41,15 +41,14 @@
     // Reading its rendered opacity keeps both layers in sync in either direction.
     var opacity = Number.parseFloat(getComputedStyle(hero.marquee).opacity) || 0;
     var scrollOpacity = Math.max(0, Math.min(1, (opacity - 0.35) / 0.65));
-    var rect = hero.section.getBoundingClientRect();
-    var distance = Math.max(1, rect.height - window.innerHeight);
-    var progress = -rect.top / distance;
-    var idle = !reduceMotion.matches && progress >= 0.4 && progress < 0.85 && performance.now() - lastScroll >= 250;
-    if (idle && idleStart === null) idleStart = performance.now();
-    if (!idle) idleStart = null;
-    hero.signature.classList.toggle('scroll-hero-signature--idle', idle);
-    var visible = !idle || (performance.now() - idleStart) % 3000 >= 2000;
-    hero.signature.style.opacity = String(visible ? scrollOpacity : 0);
+    if (scrollOpacity < 0.01) {
+      drawn = false;
+      hero.signature.classList.remove('scroll-hero-signature--drawing');
+    } else if (!drawn && !reduceMotion.matches) {
+      drawn = true;
+      hero.signature.classList.add('scroll-hero-signature--drawing');
+    }
+    hero.signature.style.opacity = String(scrollOpacity);
   }
 
   function tick() {
@@ -75,8 +74,6 @@
       }
     }
     window.addEventListener('scroll', function () {
-      lastScroll = performance.now();
-      idleStart = null;
       syncVisibility();
     }, { passive: true });
     window.addEventListener('resize', syncVisibility, { passive: true });
