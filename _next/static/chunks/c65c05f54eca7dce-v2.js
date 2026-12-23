@@ -17393,25 +17393,27 @@ void main() {
                     }
                         (d)
                         , u = new ij
-                        , p = u.load("images/abdelilah_11-removebg-preview.webp", e => {
+                        , p = u.load("images/hero-portrait-corporate-transparent.png", e => {
                             let t, i, n = e.image, s = n.width / n.height;
-                            s > r / a ? (t = r,
-                                i = r / s) : (i = a,
-                                    t = a * s),
-                                t *= 1.8,
-                                i *= 1.8,
+                            const portraitScale = 1,
+                                portraitOffsetY = 0;
+                            s > r / (a * 1.75) ? (t = r,
+                                i = r / s) : (i = a * 1.75,
+                                    t = i * s),
+                                t *= portraitScale,
+                                i *= portraitScale,
                                 g.geometry.dispose(),
                                 g.geometry = new iT(t, i),
                                 y.geometry.dispose(),
-                                y.geometry = new iT(t, i),
-                                g.position.y = 0,
+                                y.geometry = new iT(t / portraitScale, i / portraitScale),
+                                g.position.y = i * portraitOffsetY,
                                 g.position.x = 0,
-                                y.position.y = 0,
+                                y.position.y = i / portraitScale * .014,
                                 y.position.x = 0,
-                                y.scale.set(1, 1, 1)
+                                y.scale.set(.9, .9, 1)
                         }
                         )
-                        , f = u.load("images/robot_aligned_1254.png");
+                        , f = u.load("images/robot-extended-hero.png");
                     p.colorSpace = h,
                         f.colorSpace = h;
                     let m = new tp({
@@ -17529,9 +17531,9 @@ void main() {
                         y.position.z = .1,
                         g.position.y = 0,
                         g.position.x = 0,
-                        y.position.y = a * 0.01,
+                        y.position.y = 0,
                         y.position.x = 0,
-                        y.scale.set(0.30, 0.30, 1);
+                        y.scale.set(.9, .9, 1);
                     let b = new iq
                         , S = 0
                         , M = () => {
@@ -17557,15 +17559,15 @@ void main() {
                             s.aspect.value = e / t,
                             p.image) {
                             let i, n, r = p.image, a = r.width / r.height;
-                            a > e / t ? (i = e,
-                                n = e / a) : (n = t,
-                                    i = t * a),
+                            a > e / (t * 1.75) ? (i = e,
+                                n = e / a) : (n = t * 1.75,
+                                    i = n * a),
                                 g.geometry.dispose(),
                                 g.geometry = new iT(i, n),
                                 y.geometry.dispose(),
                                 y.geometry = new iT(i, n),
-                                g.position.y = -n * .08,
-                                y.position.y = -n * .08,
+                                g.position.y = 0,
+                                y.position.y = n * .014,
                                 _.geometry.dispose(),
                                 _.geometry = new iT(e, t)
                         }
@@ -18162,7 +18164,27 @@ void main() {
                         flex-direction: column !important;
                     }
                 </style>
-                <div class="max-w-7xl mx-auto">
+                <!-- From Uiverse.io by SelfMadeSystem - https://uiverse.io/SelfMadeSystem/fuzzy-octopus-29
+                     MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem), SelfMadeSystem (SelfMadeSystem) -->
+                <div class="identity-stage">
+                    <div class="identity-heading"><span>THE DEVELOPER'S WILD CARD</span><h2>THE <em>JOKER.</em></h2><p>ONE CARD. TWO SIDES.</p></div>
+                    <div class="identity-intro"><p class="identity-kicker">01 / THE PERSON BEHIND THE CODE</p><h2>One card.<br><em>Two sides.</em></h2><p>Thoughtful ideas, built for the real world. Get to know the person behind the projects.</p><span class="identity-line"></span><p class="identity-caption">A LITTLE DIFFERENT BY DESIGN <span>↗</span></p></div>
+                    <div class="identity-card-wrap">
+                        <input class="identity-toggle" type="checkbox" id="identity-flip" aria-label="Flip the developer identity card" />
+                        <div class="identity-info-points" aria-label="Informations personnelles">
+                            <div class="identity-point identity-point--one"><button type="button" aria-label="Présentation" aria-expanded="false"></button><div class="identity-info"><small>BACKGROUND / 01</small><strong>WHO AM I</strong><p>Abdelilah El Abed, développeur web et mobile basé à Marrakech / Casablanca.</p></div></div>
+                            <div class="identity-point identity-point--two"><button type="button" aria-label="Spécialisation" aria-expanded="false"></button><div class="identity-info"><small>SPECIALIZATION / 02</small><strong>WHAT I DO</strong><p>Applications web et mobile, automatisation et solutions e-commerce.</p></div></div>
+                            <div class="identity-point identity-point--three"><button type="button" aria-label="Compétences techniques" aria-expanded="false"></button><div class="identity-info"><small>ENGINEERING / 03</small><strong>CORE CAPABILITIES</strong><p>React, Node.js, PHP, bases de données SQL et API REST.</p></div></div>
+                            <div class="identity-point identity-point--four"><button type="button" aria-label="Formation et expérience" aria-expanded="false"></button><div class="identity-info"><small>EXPERIENCE / 04</small><strong>RIGOR &amp; CERTS</strong><p>Formation en droit privé, certifications Meta et Coursera, et expérience en gestion de bases de données.</p></div></div>
+                        </div>
+                        <div class="identity-card">
+                            <div class="identity-face identity-front"><span class="identity-corner identity-corner--top" aria-hidden="true">↺</span><div class="identity-oval" aria-hidden="true"></div><img class="identity-portrait" src="images/hero-portrait-corporate-transparent.png" alt="" /><div class="identity-front-copy"><span>FULL-STACK DEVELOPER</span><strong>ABDELILAH<br/>EL ABED</strong><span class="identity-front-tag">CREATIVE MIND. TECHNICAL HANDS.</span></div><span class="identity-corner identity-corner--bottom" aria-hidden="true">↺</span><label class="identity-flip-action" for="identity-flip">DISCOVER THE OTHER SIDE <span aria-hidden="true">↗</span></label></div>
+                            <div class="identity-face identity-back"><span class="identity-back-mark" aria-hidden="true">↺</span><p class="identity-back-eyebrow">THE OTHER SIDE / 02</p><h3>Ideas, made<br/><em>real.</em></h3><p>I’m Abdelilah, a full-stack developer who enjoys turning complex ideas into clear, useful digital experiences.</p><div class="identity-disciplines"><span>WEB DEVELOPMENT</span><span>PROBLEM SOLVING</span><span>CREATIVE THINKING</span></div><a href="#masonry-gallery" class="identity-projects">Explore my work <span aria-hidden="true">↗</span></a><label class="identity-back-action" for="identity-flip">↺ &nbsp; BACK TO THE FRONT</label></div>
+                        </div>
+                    </div>
+                    <div class="identity-side-note" aria-hidden="true">A PORTFOLIO WITH PERSONALITY <span> / </span> 2026</div>
+                </div>
+                <div class="max-w-7xl mx-auto identity-legacy" hidden>
                     <div class="mb-8 md:mb-12 text-center md:text-left">
                         <div
                             class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#CFFF04]/30 bg-[#CFFF04]/10 text-[#CFFF04] text-xs font-mono font-bold tracking-widest uppercase mb-4 shadow-[0_0_20px_rgba(207,255,4,0.15)] backdrop-blur-md">
@@ -18448,14 +18470,14 @@ void main() {
             (0,
                 i.useEffect)(() => {
                     let e = document.createElement("img");
-                    e.src = "images/abdelilah_11-removebg-preview.webp",
+                    e.src = "images/hero-portrait-corporate-transparent.png",
                         e.onload = () => {
                             c.current = e,
                                 m()
                         }
                         ;
                     let t = document.createElement("img");
-                    t.src = "images/robot_aligned_1254.png",
+                    t.src = "images/robot-extended-hero.png",
                         t.onload = () => {
                             u.current = t,
                                 m()
@@ -18511,15 +18533,19 @@ void main() {
                 i.clearRect(0, 0, n, r);
                 let a = c.current
                     , s = u.current
-                    , os = Math.max(n / s.width, r / s.height)
-                    , hs = (n - s.width * os) / 2
-                    , ps = (r - s.height * os) / 2
-                    , robotScale = 1.0
+                    , coverScale = e => Math.min(n / e.width, r * 1.75 / e.height)
+                    , portraitScale = 1
+                    , portraitOffsetX = 0
+                    , portraitOffsetY = 0
+                    , robotScale = .9
                     , robotOffsetX = 0
-                    , robotOffsetY = 0
-                    , oa = Math.max(n / a.width, r / a.height) * robotScale
-                    , ha = (n - a.width * oa) / 2 + robotOffsetX
-                    , pa = (r - a.height * oa) / 2 + robotOffsetY;
+                    , robotOffsetY = -.014 / .9
+                    , oa = coverScale(a) * portraitScale
+                    , ha = (n - a.width * oa) / 2 + portraitOffsetX
+                    , pa = (r - a.height * oa) / 2 + a.height * oa * portraitOffsetY
+                    , os = coverScale(s, t) * robotScale
+                    , hs = (n - s.width * os) / 2 + robotOffsetX
+                    , ps = (r - s.height * os) / 2 + s.height * os * robotOffsetY;
                 i.save(),
                     i.globalCompositeOperation = "source-over",
                     i.drawImage(t, 0, 0),
