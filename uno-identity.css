@@ -1,139 +1,682 @@
-/* From Uiverse.io by SelfMadeSystem - https://uiverse.io/SelfMadeSystem/fuzzy-octopus-29
-   MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem), SelfMadeSystem (SelfMadeSystem) */
-/* Flip interaction adapted from Uiverse.io by SelfMadeSystem - https://uiverse.io/SelfMadeSystem/tough-stingray-70
-   MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem) */
-#tech-specs .identity-legacy { display: none !important; }
-#tech-specs { background: #090a0d; }
-.identity-stage { position: relative; max-width: 1260px; min-height: min(760px, 85vh); margin: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 470px); align-items: center; gap: clamp(3rem, 9vw, 9rem); padding: 4rem 0 6rem; }
-.identity-intro { max-width: 560px; }
-.identity-intro .identity-kicker { margin: 0 0 2rem; color: #cbd991; font: 700 .68rem/1.5 sans-serif; letter-spacing: .19em; }
-.identity-intro h2 { margin: 0; color: #f5f3ed; font: 600 clamp(4rem, 7.4vw, 7.2rem)/.95 Georgia, serif; letter-spacing: -.065em; text-transform: none; }
-.identity-intro h2 em { color: #a2a29e; font-weight: 400; }
-.identity-intro > p:not(.identity-kicker):not(.identity-caption) { max-width: 27rem; margin: 2rem 0 0; color: #b3b3b5; font: 400 1.03rem/1.8 sans-serif; }
-.identity-line { display: block; width: 4rem; height: 1px; background: #bccc80; margin: 3rem 0 1.1rem; }
-.identity-caption, .identity-side-note { color: #898c87; font: 600 .62rem/1.5 sans-serif; letter-spacing: .16em; }
-.identity-caption span, .identity-side-note span { color: #cbd991; }
-.identity-side-note { position: absolute; bottom: 1rem; right: 0; }
-.identity-card-wrap { position: relative; width: min(100%, 430px); margin: auto; perspective: 1400px; }
-.identity-toggle { position: absolute; z-index: 5; top: 1rem; left: 1rem; width: 1px; height: 1px; opacity: .001; }
-.identity-toggle:focus-visible ~ .identity-card { outline: 3px solid #d7ec8d; outline-offset: 8px; border-radius: 1.8rem; }
-.identity-card { width: 100%; aspect-ratio: 210 / 318; position: relative; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-.identity-stage.identity-entered .identity-card-wrap { animation: identity-arrive 1s cubic-bezier(.2,.7,.2,1) both; }
-.identity-toggle:checked ~ .identity-card { transform: rotateY(180deg); }
-@keyframes identity-arrive { from { opacity: 0; transform: translateY(24px) rotate(-4deg) scale(.96); } to { opacity: 1; transform: translateY(0) rotate(0) scale(1); } }
-.identity-face { position: absolute; inset: 0; overflow: hidden; border: clamp(8px, 1.1vw, 13px) solid #efeee7; border-radius: clamp(1.5rem, 3vw, 2.2rem); box-shadow: 0 30px 45px rgba(0,0,0,.45); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: visibility 0s linear .4s; }
-.identity-front { background: #a20e26; color: #fff; }
-.identity-oval { position: absolute; inset: 9% 5%; border: 5px solid rgba(255,255,255,.86); border-radius: 50%; transform: rotate(24deg); background: #c01431; }
-.identity-portrait { position: absolute; width: 150%; max-width: none; height: 93%; left: -25%; bottom: 4%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 10px 18px #500a18); }
-.identity-corner { position: absolute; z-index: 2; font: 900 clamp(3rem, 5vw, 4.5rem)/1 sans-serif; color: #fff; text-shadow: 2px 3px #161619; }
-.identity-corner--top { top: 1rem; left: 1rem; }
-.identity-corner--bottom { bottom: 3.6rem; right: 1rem; transform: rotate(180deg); }
-.identity-front-copy { position: absolute; z-index: 2; left: 8%; right: 8%; bottom: 12%; display: grid; gap: .45rem; text-shadow: 0 2px 10px #3c0714; }
-.identity-front-copy > span { font: 700 clamp(.55rem, .8vw, .7rem)/1.3 sans-serif; letter-spacing: .13em; }
-.identity-front-copy strong { font: 900 clamp(2.25rem, 4vw, 3.75rem)/.91 sans-serif; letter-spacing: -.055em; }
-.identity-front-tag { color: #e2edb9; }
-.identity-flip-action, .identity-back-action { cursor: pointer; font: 700 .63rem/1.4 sans-serif; letter-spacing: .12em; }
-.identity-flip-action { position: absolute; z-index: 3; inset: 0; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 8% 5%; }
-.identity-back { transform: rotateY(180deg); background: #161a18; color: #f5f3ed; padding: 10%; display: flex; flex-direction: column; visibility: hidden; }
-.identity-toggle:checked ~ .identity-card .identity-back { visibility: visible; }
-.identity-toggle:checked ~ .identity-card .identity-front { visibility: hidden; }
-.identity-back:before { content: ''; position: absolute; inset: 7%; border: 1px solid #6c774c; border-radius: 50%; transform: rotate(24deg); pointer-events: none; opacity: .55; }
-.identity-back > * { position: relative; }
-.identity-back-mark { align-self: flex-end; color: #cbd991; font: 900 4rem/.8 sans-serif; }
-.identity-back-eyebrow { color: #cbd991; font: 700 .65rem/1.4 sans-serif; letter-spacing: .17em; margin: 1rem 0 1.5rem; }
-.identity-back h3 { margin: 0 0 1.25rem; font: 500 clamp(2.7rem, 5vw, 4.5rem)/.98 Georgia, serif; letter-spacing: -.055em; }
-.identity-back h3 em { color: #cbd991; }
-.identity-back > p:not(.identity-back-eyebrow) { color: #c6c9c3; font: 400 clamp(.8rem,1vw,.95rem)/1.65 sans-serif; max-width: 19rem; }
-.identity-disciplines { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.3rem; }
-.identity-disciplines span { border: 1px solid #50584b; padding: .38rem .5rem; color: #d2d9c6; font: 600 .55rem/1.3 sans-serif; letter-spacing: .08em; }
-.identity-projects { margin-top: auto; padding: .9rem 1rem; background: #cbd991; color: #171d16; display: flex; justify-content: space-between; font: 700 .8rem/1 sans-serif; text-decoration: none; }
-.identity-projects:focus-visible { outline: 2px solid white; outline-offset: 3px; }
-.identity-back-action { display: block; color: #c6c9c3; padding-top: 1rem; }
-@media (max-width: 767px) { .identity-stage { grid-template-columns: minmax(0,1fr); gap: 3rem; min-height: 0; padding: 2rem 0 4rem; } .identity-intro h2 { font-size: clamp(3.6rem, 13vw, 5.5rem); } .identity-card-wrap { width: min(100%, 360px); } .identity-side-note { left: 0; right: auto; bottom: .5rem; } }
-@media (prefers-reduced-motion: reduce) { .identity-stage.identity-entered .identity-card-wrap { animation: none; } .identity-card, .identity-face { transition: none; } }
+/* UNO Identity Card — Corner Radar Points Edition
+   Adapted from Uiverse.io by SelfMadeSystem (fuzzy-octopus-29 & tough-stingray-70) — MIT License */
 
-/* Interactive radar points stay reachable while the card turns behind them. */
-.identity-face::after { display: none; }
-.identity-info-points { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
-.identity-point { position: absolute; pointer-events: auto; }
-.identity-point--one { top: 8%; left: 4%; }
-.identity-point--two { top: 8%; right: 4%; }
-.identity-point--three { bottom: 8%; left: 4%; }
-.identity-point--four { bottom: 8%; right: 4%; }
-.identity-point button { display: block; width: 32px; height: 32px; border: 0; border-radius: 50%; cursor: pointer; background: radial-gradient(circle, #171f12 0 3px, #cfff04 4px 6px, rgba(207,255,4,.35) 7px 16px); animation: identity-point-pulse 2s ease-in-out infinite; }
-.identity-point button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.identity-info { position: absolute; width: min(280px, 68vw); padding: 1.1rem; border: 1px solid #394135; border-radius: 1rem; background: #11161d; box-shadow: 0 14px 35px #0009; color: #f5f5f5; visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s, visibility .2s; pointer-events: none; }
-.identity-point--one .identity-info, .identity-point--three .identity-info { left: 0; }
-.identity-point--two .identity-info, .identity-point--four .identity-info { right: 0; }
-.identity-point--one .identity-info, .identity-point--two .identity-info { top: calc(100% + 5px); }
-.identity-point--three .identity-info, .identity-point--four .identity-info { bottom: calc(100% + 5px); }
-.identity-point:hover, .identity-point:focus-within, .identity-point:has(button[aria-expanded="true"]) { z-index: 2; }
-.identity-point button:focus-visible + .identity-info, .identity-point button[aria-expanded="true"] + .identity-info { visibility: visible; opacity: 1; transform: translateY(0); }
-@media (hover: hover) { .identity-point:hover .identity-info { visibility: visible; opacity: 1; transform: translateY(0); } }
-.identity-info small { display: block; color: #cfff04; font: 700 .63rem/1.4 sans-serif; letter-spacing: .12em; }
-.identity-info strong { display: block; margin-top: .65rem; font: 700 1.1rem/1.15 sans-serif; }
-.identity-info p { margin: .6rem 0 0; color: #d0d6dc; font: 400 .83rem/1.55 sans-serif; }
-@keyframes identity-point-pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .identity-point button { animation: none; } .identity-info { transition: none; } }
+#tech-specs .identity-legacy {
+  display: none !important;
+}
 
-/* Four radar-style indicator lights move with each side of the card. */
-.identity-face::after {
+#tech-specs {
+  position: relative;
+  background: #07090e;
+  overflow: clip;
+}
+
+/* Subtle atmospheric backdrop matching the portfolio palette */
+#tech-specs::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 4;
   pointer-events: none;
   background:
-    radial-gradient(circle 7px at 50% 4%, #151d12 0 3px, #cfff04 4px 5px, transparent 6px),
-    radial-gradient(circle 18px at 50% 4%, rgba(207,255,4,.38), transparent 100%),
-    radial-gradient(circle 7px at 96% 50%, #151d12 0 3px, #cfff04 4px 5px, transparent 6px),
-    radial-gradient(circle 18px at 96% 50%, rgba(207,255,4,.38), transparent 100%),
-    radial-gradient(circle 7px at 50% 96%, #151d12 0 3px, #cfff04 4px 5px, transparent 6px),
-    radial-gradient(circle 18px at 50% 96%, rgba(207,255,4,.38), transparent 100%),
-    radial-gradient(circle 7px at 4% 50%, #151d12 0 3px, #cfff04 4px 5px, transparent 6px),
-    radial-gradient(circle 18px at 4% 50%, rgba(207,255,4,.38), transparent 100%);
-  animation: identity-lights-pulse 2s ease-in-out infinite;
+    radial-gradient(circle 420px at 50% 54%, rgba(192, 20, 49, 0.2), transparent 70%),
+    radial-gradient(circle 540px at 50% 18%, rgba(207, 255, 4, 0.06), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: auto, auto, 84px 84px, 84px 84px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 35%, transparent 100%);
 }
-@keyframes identity-lights-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .identity-face::after { animation: none; opacity: .8; } }
 
-
-/* Centered playing-card presentation */
-.identity-stage { display: flex; flex-direction: column; justify-content: center; gap: 2.4rem; padding: 4rem 0 5rem; }
-.identity-intro, .identity-side-note { display: none; }
-.identity-heading { text-align: center; }
-.identity-heading > span, .identity-heading > p { color: #b6c68a; font: 700 .65rem/1.5 sans-serif; letter-spacing: .22em; }
-.identity-heading h2 { margin: .6rem 0; color: #f5f3ed; font: 900 clamp(3rem, 6vw, 5.5rem)/.95 Georgia, serif; letter-spacing: -.055em; }
-.identity-heading h2 em { color: #cbd991; font-weight: 400; }
-.identity-heading > p { color: #969994; }
-.identity-card-wrap { width: min(100%, 370px); }
-@media (max-width: 767px) { .identity-stage { gap: 1.8rem; padding: 2.5rem 0 4rem; } .identity-card-wrap { width: min(100%, 330px); } }
-
-/* Full turn begins on hover, adapted from the Uiverse card. */
-.identity-card-wrap::after { content: ""; position: absolute; z-index: -1; left: 12%; right: 12%; bottom: -2rem; height: 2rem; border-radius: 50%; background: rgba(0,0,0,.75); filter: blur(12px); pointer-events: none; }
-.identity-card { transition: transform .75s ease-in-out; }
-.identity-face { transition: visibility 0s linear .375s; }
-@keyframes identity-spin { to { transform: rotateY(360deg); } }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .identity-card-wrap:hover .identity-card { animation: identity-spin 2.8s linear infinite; }
-  #tech-specs .identity-card-wrap:hover .identity-front,
-  #tech-specs .identity-card-wrap:hover .identity-back { visibility: visible; transition: none; }
-  .identity-card-wrap:has(.identity-point:hover) .identity-card { animation-play-state: paused; }
+.identity-stage {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2.25rem, 4vw, 3.25rem);
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3rem, 5vw, 4.5rem);
 }
-@media (prefers-reduced-motion: reduce) { .identity-stage.identity-entered .identity-card-wrap { animation: none; } .identity-card, .identity-face { transition: none; } }
 
-/* Keep both faces legible within the card's fixed proportions. */
-.identity-front-copy { left: 11%; right: 11%; bottom: 13%; gap: .35rem; }
-.identity-front-copy strong { font-size: clamp(1.5rem, 6vw, 2.3rem); line-height: 1; letter-spacing: -.035em; overflow-wrap: anywhere; }
-.identity-front-copy > span { font-size: clamp(.48rem, 1.5vw, .62rem); }
-.identity-corner { font-size: clamp(2rem, 7vw, 3rem); }
-.identity-back { padding: 9%; }
-.identity-back-mark { font-size: 2.4rem; }
-.identity-back-eyebrow { margin: .5rem 0 .8rem; }
-.identity-back h3 { font-size: clamp(2rem, 7vw, 3rem); margin-bottom: .7rem; }
-.identity-back > p:not(.identity-back-eyebrow) { font-size: clamp(.72rem, 2.2vw, .88rem); line-height: 1.45; }
-.identity-disciplines { gap: .3rem; margin-top: .7rem; }
-.identity-disciplines span { font-size: .5rem; padding: .3rem .4rem; }
-.identity-projects { padding: .65rem .8rem; }
-.identity-back-action { padding-top: .5rem; }
+/* ---- Heading ---- */
+.identity-heading {
+  text-align: center;
+  max-width: 680px;
+}
 
+.identity-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(207, 255, 4, 0.28);
+  background: rgba(207, 255, 4, 0.07);
+  color: #cfff04;
+  font: 700 0.65rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.identity-heading h2 {
+  margin: 0.9rem 0 0.5rem;
+  color: #f5f3ed;
+  font: 900 clamp(2.9rem, 6vw, 5.2rem)/0.95 Georgia, serif;
+  letter-spacing: -0.045em;
+}
+
+.identity-heading h2 em {
+  color: #cbd991;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.identity-subtitle {
+  margin: 0;
+  color: #969aa3;
+  font: 600 0.68rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* ---- Card Container & 3D Rotation Engine ---- */
+.identity-card-wrap {
+  position: relative;
+  width: min(100%, 370px);
+  margin: 0.75rem auto;
+  perspective: 1400px;
+}
+
+/* Soft grounded floor shadow */
+.identity-card-wrap::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 12%;
+  right: 12%;
+  bottom: -2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.8);
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+.identity-stage.identity-entered .identity-card-wrap {
+  animation: identity-arrive 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes identity-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotate(-3deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.identity-toggle {
+  position: absolute;
+  z-index: 5;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.identity-toggle:focus-visible ~ .identity-card {
+  outline: 3px solid #cfff04;
+  outline-offset: 8px;
+  border-radius: 2rem;
+}
+
+.identity-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 210 / 318;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+/* Manual Flip state */
+.identity-toggle:checked ~ .identity-card {
+  transform: rotateY(180deg);
+}
+
+/* Proper pointer-events per face so only the visible side receives clicks */
+.identity-front {
+  pointer-events: auto;
+}
+.identity-back {
+  pointer-events: none;
+}
+.identity-toggle:checked ~ .identity-card .identity-front {
+  pointer-events: none;
+}
+.identity-toggle:checked ~ .identity-card .identity-back {
+  pointer-events: auto;
+}
+
+/* UNO Full 360° Y-axis rotation on hover (smooth from both front & flipped back) */
+@keyframes identity-spin-front {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
+}
+
+@keyframes identity-spin-back {
+  from { transform: rotateY(180deg); }
+  to   { transform: rotateY(540deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .identity-card-wrap.identity-spinning .identity-card {
+    animation: identity-spin-front 3.6s linear infinite;
+  }
+  .identity-card-wrap.identity-spinning .identity-toggle:checked ~ .identity-card {
+    animation: identity-spin-back 3.6s linear infinite;
+  }
+  .identity-card-wrap.identity-paused .identity-card {
+    animation-play-state: paused !important;
+  }
+}
+
+/* ---- 4 Corner Radar Points (anchored to the outer corners of the card, zero inner overlap) ---- */
+.identity-info-points {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.identity-point {
+  position: absolute;
+  pointer-events: auto;
+}
+
+.identity-point--tl { top: -14px; left: -14px; }
+.identity-point--tr { top: -14px; right: -14px; }
+.identity-point--bl { bottom: -14px; left: -14px; }
+.identity-point--br { bottom: -14px; right: -14px; }
+
+.identity-point-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1.5px solid rgba(207, 255, 4, 0.75);
+  border-radius: 50%;
+  background: rgba(11, 16, 12, 0.92);
+  box-shadow:
+    0 0 0 4px rgba(207, 255, 4, 0.14),
+    0 0 18px rgba(207, 255, 4, 0.45);
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  animation: identity-point-pulse 2.2s ease-in-out infinite;
+}
+
+.identity-point-btn::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cfff04;
+  box-shadow: 0 0 10px rgba(207, 255, 4, 0.9);
+}
+
+.identity-point-btn:hover,
+.identity-point-btn:focus-visible,
+.identity-point-btn[aria-expanded="true"] {
+  transform: scale(1.16);
+  border-color: #cfff04;
+  box-shadow:
+    0 0 0 6px rgba(207, 255, 4, 0.22),
+    0 0 24px rgba(207, 255, 4, 0.75);
+  outline: none;
+  animation-play-state: paused;
+}
+
+@keyframes identity-point-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 4px rgba(207, 255, 4, 0.12),
+      0 0 14px rgba(207, 255, 4, 0.4);
+  }
+  50% {
+    box-shadow:
+      0 0 0 7px rgba(207, 255, 4, 0.22),
+      0 0 22px rgba(207, 255, 4, 0.72);
+  }
+}
+
+/* Tooltip Card popping cleanly OUTSIDE the corner on Desktop */
+.identity-info {
+  position: absolute;
+  width: 265px;
+  padding: 1.05rem 1.15rem;
+  border: 1px solid rgba(207, 255, 4, 0.35);
+  border-radius: 1rem;
+  background: rgba(12, 16, 23, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 28px rgba(207, 255, 4, 0.08);
+  color: #f5f5f5;
+  text-align: left;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+  pointer-events: none;
+}
+
+.identity-point--tl .identity-info {
+  top: 0;
+  right: calc(100% + 14px);
+}
+.identity-point--tr .identity-info {
+  top: 0;
+  left: calc(100% + 14px);
+}
+.identity-point--bl .identity-info {
+  bottom: 0;
+  right: calc(100% + 14px);
+}
+.identity-point--br .identity-info {
+  bottom: 0;
+  left: calc(100% + 14px);
+}
+
+.identity-point:hover,
+.identity-point:focus-within,
+.identity-point:has(.identity-point-btn[aria-expanded="true"]) {
+  z-index: 30;
+}
+
+.identity-point-btn:focus-visible + .identity-info,
+.identity-point-btn[aria-expanded="true"] + .identity-info {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .identity-point:hover .identity-info {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+}
+
+.identity-info small {
+  display: block;
+  color: #cfff04;
+  font: 700 0.6rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.identity-info strong {
+  display: block;
+  margin-top: 0.45rem;
+  color: #f8fafc;
+  font: 800 1.02rem/1.2 sans-serif;
+}
+
+.identity-info p {
+  margin: 0.45rem 0 0;
+  color: #c4cdd8;
+  font: 400 0.82rem/1.55 sans-serif;
+}
+
+/* ---- Card Faces ---- */
+.identity-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: clamp(9px, 1vw, 12px) solid #efeee7;
+  border-radius: clamp(1.5rem, 2.8vw, 2.15rem);
+  box-shadow:
+    0 28px 50px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Subtle glossy foil sheen */
+.identity-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.14) 44%,
+    rgba(255, 255, 255, 0) 62%
+  );
+  opacity: 0.7;
+}
+
+/* ---- Front Face ---- */
+.identity-front {
+  background: #a20e26;
+  color: #fff;
+}
+
+.identity-oval {
+  position: absolute;
+  inset: 8.5% 4.5%;
+  border: 5px solid rgba(255, 255, 255, 0.88);
+  border-radius: 50%;
+  transform: rotate(24deg);
+  background: radial-gradient(circle at 48% 35%, #d61b3c 0%, #c01431 58%, #980d24 100%);
+  box-shadow: inset 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+
+.identity-portrait {
+  position: absolute;
+  z-index: 1;
+  width: 142%;
+  max-width: none;
+  height: 92%;
+  left: -21%;
+  bottom: 0;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 12px 22px rgba(45, 5, 13, 0.55));
+  pointer-events: none;
+}
+
+/* Smooth crimson bottom scrim: hides straight suit cut & guarantees crisp text contrast */
+.identity-scrim {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(88, 6, 20, 0.96) 0%,
+    rgba(116, 10, 27, 0.78) 46%,
+    rgba(162, 14, 38, 0.24) 76%,
+    transparent 100%
+  );
+}
+
+.identity-corner {
+  position: absolute;
+  z-index: 4;
+  font: 900 clamp(2.1rem, 3.2vw, 2.75rem)/1 sans-serif;
+  color: #fff;
+  text-shadow: 2px 3px 0 rgba(22, 22, 25, 0.9);
+  pointer-events: none;
+}
+
+.identity-corner--top {
+  top: 0.95rem;
+  left: 1.05rem;
+}
+
+.identity-corner--bottom {
+  bottom: 3.15rem;
+  right: 1.05rem;
+  transform: rotate(180deg);
+}
+
+.identity-front-copy {
+  position: absolute;
+  z-index: 4;
+  left: 8.5%;
+  right: 8.5%;
+  bottom: 13.5%;
+  display: grid;
+  gap: 0.35rem;
+  text-shadow: 0 3px 14px rgba(20, 2, 8, 0.75);
+  pointer-events: none;
+}
+
+.identity-front-copy > span {
+  font: 700 clamp(0.56rem, 0.8vw, 0.66rem)/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.identity-front-copy strong {
+  font: 900 clamp(1.9rem, 3.1vw, 2.5rem)/0.95 sans-serif;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.identity-front-tag {
+  color: #e6f5a3 !important;
+  margin-top: 0.15rem;
+}
+
+.identity-flip-action {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 8.5% 5.2%;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.92);
+  font: 700 0.62rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.identity-flip-action:hover {
+  color: #cfff04;
+}
+
+/* ---- Back Face ---- */
+.identity-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg, #1b201c 0%, #101414 100%);
+  color: #f5f3ed;
+  padding: 9.5%;
+  display: flex;
+  flex-direction: column;
+}
+
+.identity-back::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border: 1.5px solid rgba(203, 217, 145, 0.42);
+  border-radius: 50%;
+  transform: rotate(24deg);
+  pointer-events: none;
+}
+
+.identity-back > * {
+  position: relative;
+  z-index: 4;
+}
+
+.identity-back-mark {
+  align-self: flex-end;
+  color: #cfff04;
+  font: 900 2.5rem/0.85 sans-serif;
+}
+
+.identity-back-eyebrow {
+  color: #cbd991;
+  font: 700 0.62rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.18em;
+  margin: 0.7rem 0 0.85rem;
+}
+
+.identity-back h3 {
+  margin: 0 0 0.85rem;
+  font: 600 clamp(2.2rem, 3.6vw, 2.9rem)/0.98 Georgia, serif;
+  letter-spacing: -0.045em;
+}
+
+.identity-back h3 em {
+  color: #cfff04;
+  font-style: italic;
+}
+
+.identity-back-copy {
+  margin: 0;
+  color: #c9cfd6;
+  font: 400 clamp(0.78rem, 1vw, 0.88rem)/1.6 sans-serif;
+}
+
+.identity-disciplines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.identity-disciplines span {
+  border: 1px solid rgba(203, 217, 145, 0.35);
+  background: rgba(207, 255, 4, 0.05);
+  border-radius: 0.4rem;
+  padding: 0.32rem 0.5rem;
+  color: #dce4c7;
+  font: 700 0.54rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+}
+
+.identity-projects {
+  margin-top: auto;
+  padding: 0.78rem 1rem;
+  border-radius: 0.65rem;
+  background: #cfff04;
+  color: #0e130c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 800 0.78rem/1 sans-serif;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.identity-projects:hover {
+  background: #dbff3b;
+  transform: translateY(-2px);
+}
+
+.identity-projects:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.identity-back-action {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: #bfc5cc;
+  font: 700 0.6rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.identity-back-action:hover {
+  color: #cfff04;
+}
+
+/* ---- Bottom Controls Hint ---- */
+.identity-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  color: #8b929d;
+  font: 700 0.64rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.identity-dot-sep {
+  color: #cfff04;
+}
+
+.identity-control-btn {
+  padding: 0.38rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f5f3ed;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.identity-control-btn:hover {
+  border-color: rgba(207, 255, 4, 0.6);
+  color: #cfff04;
+  background: rgba(207, 255, 4, 0.08);
+}
+
+/* ---- Responsive: On tablet/mobile, tooltips open inward cleanly inside viewport ---- */
+@media (max-width: 960px) {
+  .identity-info {
+    width: min(260px, 76vw);
+  }
+  .identity-point--tl .identity-info {
+    top: calc(100% + 12px);
+    left: 0;
+    right: auto;
+  }
+  .identity-point--tr .identity-info {
+    top: calc(100% + 12px);
+    right: 0;
+    left: auto;
+  }
+  .identity-point--bl .identity-info {
+    bottom: calc(100% + 12px);
+    left: 0;
+    right: auto;
+  }
+  .identity-point--br .identity-info {
+    bottom: calc(100% + 12px);
+    right: 0;
+    left: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .identity-card-wrap {
+    width: min(100%, 310px);
+  }
+
+  .identity-point--tl { top: -11px; left: -11px; }
+  .identity-point--tr { top: -11px; right: -11px; }
+  .identity-point--bl { bottom: -11px; left: -11px; }
+  .identity-point--br { bottom: -11px; right: -11px; }
+
+  .identity-front-copy strong {
+    font-size: 1.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .identity-stage.identity-entered .identity-card-wrap,
+  .identity-point-btn {
+    animation: none;
+  }
+  .identity-card,
+  .identity-info {
+    transition: none;
+  }
+}
