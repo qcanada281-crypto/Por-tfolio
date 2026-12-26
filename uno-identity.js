@@ -1,36 +1,27 @@
 (() => {
   const getWrap = (el) => el?.closest(".identity-card-wrap") || document.querySelector(".identity-card-wrap");
 
-  // Full 360° UNO rotation on mouse hover over the card (pauses automatically when hovering a corner point)
+  // Flip once when the mouse enters the card; re-enter to reveal the other face.
   document.addEventListener("pointerover", (event) => {
     if (event.pointerType !== "mouse") return;
-    const wrap = event.target.closest(".identity-card-wrap");
-    if (!wrap) return;
-    if (event.target.closest(".identity-point")) {
-      wrap.classList.add("identity-paused");
-    } else {
-      wrap.classList.add("identity-spinning");
-      if (!wrap.querySelector('.identity-point-btn[aria-expanded="true"]')) {
-        wrap.classList.remove("identity-paused");
-      }
-    }
+    const card = event.target.closest(".identity-card");
+    const wrap = card?.closest(".identity-card-wrap");
+    if (!wrap || (event.relatedTarget instanceof Node && wrap.contains(event.relatedTarget))) return;
+    if (wrap.querySelector('.identity-point-btn[aria-expanded="true"]')) return;
+    const toggle = wrap.querySelector(".identity-toggle");
+    if (toggle) toggle.checked = !toggle.checked;
   });
 
+  // A mouse-opened information card closes when the pointer leaves its point.
   document.addEventListener("pointerout", (event) => {
     if (event.pointerType !== "mouse") return;
-    const wrap = event.target.closest(".identity-card-wrap");
-    if (!wrap) return;
-
     const point = event.target.closest(".identity-point");
-    if (point && !(event.relatedTarget instanceof Node && point.contains(event.relatedTarget))) {
-      if (!wrap.querySelector('.identity-point-btn[aria-expanded="true"]')) {
-        wrap.classList.remove("identity-paused");
-      }
-    }
-
-    if (!(event.relatedTarget instanceof Node && wrap.contains(event.relatedTarget))) {
-      wrap.classList.remove("identity-spinning");
-    }
+    if (!point || (event.relatedTarget instanceof Node && point.contains(event.relatedTarget))) return;
+    const btn = point.querySelector('.identity-point-btn[aria-expanded="true"]');
+    if (!btn) return;
+    btn.setAttribute("aria-expanded", "false");
+    const wrap = getWrap(btn);
+    if (wrap) wrap.classList.remove("identity-paused");
   });
 
   // Click any corner dot to toggle its tooltip & pause/resume rotation
@@ -65,14 +56,6 @@
       });
       const wrap = document.querySelector(".identity-card-wrap");
       if (wrap) wrap.classList.remove("identity-paused");
-    }
-  });
-
-  // Reset spinning class when flipping so the 180° flip animation plays cleanly
-  document.addEventListener("change", (event) => {
-    if (event.target.matches("#identity-flip")) {
-      const wrap = event.target.closest(".identity-card-wrap");
-      if (wrap) wrap.classList.remove("identity-spinning");
     }
   });
 

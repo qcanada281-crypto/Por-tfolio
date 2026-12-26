@@ -162,27 +162,13 @@
   pointer-events: auto;
 }
 
-/* UNO Full 360° Y-axis rotation on hover (smooth from both front & flipped back) */
-@keyframes identity-spin-front {
-  from { transform: rotateY(0deg); }
-  to   { transform: rotateY(360deg); }
+.identity-controls > span:first-child {
+  font-size: 0;
 }
 
-@keyframes identity-spin-back {
-  from { transform: rotateY(180deg); }
-  to   { transform: rotateY(540deg); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .identity-card-wrap.identity-spinning .identity-card {
-    animation: identity-spin-front 3.6s linear infinite;
-  }
-  .identity-card-wrap.identity-spinning .identity-toggle:checked ~ .identity-card {
-    animation: identity-spin-back 3.6s linear infinite;
-  }
-  .identity-card-wrap.identity-paused .identity-card {
-    animation-play-state: paused !important;
-  }
+.identity-controls > span:first-child::after {
+  content: "MOVE MOUSE OVER TO FLIP";
+  font-size: 0.625rem;
 }
 
 /* ---- 4 Corner Radar Points (anchored to the outer corners of the card, zero inner overlap) ---- */
