@@ -4,8 +4,8 @@
   z-index: 20;
   left: 50%;
   top: 50%;
-  width: min(190%, 2000px);
-  height: 160%;
+  width: min(275%, 2000px);
+  height: 200%;
   max-width: none;
   object-fit: contain;
   transform: translate(-50%, -50%) rotate(-2deg);
