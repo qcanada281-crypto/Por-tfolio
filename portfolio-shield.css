@@ -1,0 +1,41 @@
+/* Visual ownership indicators; remove this stylesheet to disable them. */
+#projects-grid .project-card::after,
+main > section:first-of-type > div:first-child::after,
+.identity-front::after,
+div:has(> img[src$="/work-sapce-new.png"])::after {
+    content: "a.elabed";
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 20;
+    color: #ffd700;
+    font: 600 0.7rem/1.2 system-ui, sans-serif;
+    letter-spacing: 0.08em;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+    user-select: none;
+}
+
+main > section:first-of-type > div:first-child::after {
+    right: auto;
+    left: 57%;
+    bottom: 30%;
+    transform: translateX(-50%);
+    opacity: 1;
+}
+
+.identity-front::after {
+    top: 54%;
+    left: 57%;
+    right: auto;
+    bottom: auto;
+    transform: translateX(-50%);
+}
+
+div:has(> img[src$="/work-sapce-new.png"])::after {
+    top: 58%;
+    bottom: auto;
+    right: auto;
+    left: 57%;
+    transform: translateX(-50%);
+}
