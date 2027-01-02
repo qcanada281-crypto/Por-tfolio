@@ -18200,11 +18200,18 @@ void main() {
                                 </div>
                             </div>
                             <div class="identity-point identity-point--br">
-                                <button class="identity-point-btn" type="button" aria-label="Formation et expérience" aria-expanded="false"></button>
+                                <button class="identity-point-btn" type="button" aria-label="Formation et certification" aria-expanded="false"></button>
                                 <div class="identity-info">
                                     <small>EXPERIENCE / 04</small>
-                                    <strong>RIGOR &amp; CERTS</strong>
-                                    <p>Formation en droit privé, certifications Meta et Coursera, et expérience en gestion de bases de données.</p>
+                                    <strong>MON PARCOURS</strong>
+                                    <dl class="identity-experience" lang="fr">
+                                        <dt>Formation professionnelle</dt>
+                                        <dd>Technicien spécialisé en développement web</dd>
+                                        <dt>Formation universitaire</dt>
+                                        <dd>Licence en droit privé</dd>
+                                        <dt>Certification</dt>
+                                        <dd>Coursera</dd>
+                                    </dl>
                                 </div>
                             </div>
                         </div>

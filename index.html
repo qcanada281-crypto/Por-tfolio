@@ -176,7 +176,7 @@
     <script src="/_next/static/chunks/689c7821f7f06ffb.js" async=""></script>
     <script src="/_next/static/chunks/2d70041d2a96a10e.js" async=""></script>
     <script src="/_next/static/chunks/841dbd42bd2e2a3f.js" async=""></script>
-    <script src="/_next/static/chunks/c65c05f54eca7dce-v2.js?rev=update3" async=""></script>
+    <script src="/_next/static/chunks/c65c05f54eca7dce-v2.js?rev=update4" async=""></script>
     <script src="/_next/static/chunks/f051c89b550e42cf.js" async=""></script>
     <meta name="next-size-adjust" content="" />
 
@@ -1613,7 +1613,7 @@
         }
     </style>
     <link rel="stylesheet" href="signature-hero.css?v=6">
-    <link rel="stylesheet" href="uno-identity.css?v=16">
+    <link rel="stylesheet" href="uno-identity.css?v=18">
     <link rel="stylesheet" href="portfolio-shield.css?v=1">
     <link rel="stylesheet" href="brand-typewriter.css?v=4">
     <script src="uno-identity.js?v=7" defer></script>
@@ -1737,6 +1737,7 @@
                             SOFTWARE SOLUTIONS,<br />
                             TRANSFORMED INTO<br />
                             <span class="typewriter-box">
+                                <span class="hero-typewriter-cursor">|</span>
                                 <span id="hero-typewriter-text" class="text-[#CFFF04] text-glow-neon font-brier leading-[1.1]">CODE</span>
                                 <span id="hero-typewriter-cursor" class="typewriter-cursor is-blinking">|</span>
                             </span>
@@ -1799,7 +1800,7 @@
                         </div>
                     </div>
                     <div class="text-center">
-                        <h1
+                        <h2
                             class="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight text-balance leading-[1.15] xl:text-8xl">
                             <span class="sr-only">Abdelilah El Abed — Développeur Web Full Stack Casablanca &amp; Maroc
                                 (PHP, Laravel, React, Next.js) : </span>
@@ -1807,7 +1808,9 @@
                             POWERFUL<br />
                             SOFTWARE SOLUTIONS,<br />
                             TRANSFORMED INTO<br />
-                            <span class="typewriter-box"
+                            <span class="typewriter-box">
+                                <span class="hero-typewriter-text"></span>
+                                <span class="hero-typewriter-cursor typewriter-cursor is-blinking">|</span>
                                 aria-label="Engineering powerful software solutions, transformed into code, success, and tangible impact">
                                 <span id="hero-typewriter-text"
                                     class="text-[#CFFF04] text-glow-neon font-brier leading-[1.1]">CODE</span><span
@@ -2765,11 +2768,18 @@
                                 </div>
                             </div>
                             <div class="identity-point identity-point--br">
-                                <button class="identity-point-btn" type="button" aria-label="Formation et expérience" aria-expanded="false"></button>
+                                <button class="identity-point-btn" type="button" aria-label="Formation et certification" aria-expanded="false"></button>
                                 <div class="identity-info">
                                     <small>EXPERIENCE / 04</small>
-                                    <strong>RIGOR &amp; CERTS</strong>
-                                    <p>Formation en droit privé, certifications Meta et Coursera, et expérience en gestion de bases de données.</p>
+                                    <strong>MON PARCOURS</strong>
+                                    <dl class="identity-experience" lang="fr">
+                                        <dt>Formation professionnelle</dt>
+                                        <dd>Technicien spécialisé en développement web</dd>
+                                        <dt>Formation universitaire</dt>
+                                        <dd>Licence en droit privé</dd>
+                                        <dt>Certification</dt>
+                                        <dd>Coursera</dd>
+                                    </dl>
                                 </div>
                             </div>
                         </div>
@@ -5281,15 +5291,15 @@
             let isLoopStarted = false;
 
             function resolveTarget() {
-                let textEl = document.getElementById('hero-typewriter-text');
-                let cursorEl = document.getElementById('hero-typewriter-cursor');
+                const mission = document.getElementById('mission') || document.querySelector('section#mission');
+                let textEl = mission && mission.querySelector('.hero-typewriter-text');
+                let cursorEl = mission && mission.querySelector('.hero-typewriter-cursor');
 
                 if (textEl && cursorEl && textEl.isConnected) {
                     return { textEl, cursorEl };
                 }
 
                 // If elements were removed or clobbered by React hydration:
-                const mission = document.getElementById('mission') || document.querySelector('section#mission');
                 if (!mission) return null;
 
                 const heading = mission.querySelector('h1, h2');
